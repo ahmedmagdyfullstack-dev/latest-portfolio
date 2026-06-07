@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import setCharacter from "./utils/character";
 import setLighting from "./utils/lighting";
@@ -13,13 +13,35 @@ import {
 import setAnimations from "./utils/animationUtils";
 import { setProgress } from "../Loading";
 
+const HEAD_BONE_CANDIDATES = [
+  "Head",
+  "head",
+  "Neck",
+  "neck",
+  "mixamorigHead",
+  "mixamorig:Head",
+  "mixamorigNeck",
+  "mixamorig:Neck",
+  "spine006",
+  "spine005",
+];
+
+const findHeadBone = (character: THREE.Object3D): THREE.Object3D | null => {
+  for (const boneName of HEAD_BONE_CANDIDATES) {
+    const bone = character.getObjectByName(boneName);
+    if (bone) {
+      return bone;
+    }
+  }
+  return null;
+};
+
 const Scene = () => {
   const canvasDiv = useRef<HTMLDivElement | null>(null);
   const hoverDivRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef(new THREE.Scene());
   const { setLoading } = useLoading();
 
-  const [character, setChar] = useState<THREE.Object3D | null>(null);
   useEffect(() => {
     if (canvasDiv.current) {
       const rect = canvasDiv.current.getBoundingClientRect();
@@ -52,6 +74,7 @@ const Scene = () => {
       const light = setLighting(scene);
       const progress = setProgress((value) => setLoading(value));
       const { loadCharacter } = setCharacter(renderer, scene, camera);
+      let resizeHandler: (() => void) | null = null;
 
       loadCharacter().then((gltf) => {
         if (gltf) {
@@ -59,9 +82,8 @@ const Scene = () => {
           hoverDivRef.current && animations.hover(gltf, hoverDivRef.current);
           mixer = animations.mixer;
           const character = gltf.scene;
-          setChar(character);
           scene.add(character);
-          headBone = character.getObjectByName("spine006") || null;
+          headBone = findHeadBone(character);
           screenLight = character.getObjectByName("screenlight") || null;
           progress.loaded().then(() => {
             setTimeout(() => {
@@ -69,9 +91,9 @@ const Scene = () => {
               animations.startIntro();
             }, 2500);
           });
-          window.addEventListener("resize", () =>
-            handleResize(renderer, camera, canvasDiv, character)
-          );
+          resizeHandler = () =>
+            handleResize(renderer, camera, canvasDiv, character);
+          window.addEventListener("resize", resizeHandler);
         }
       });
 
@@ -98,9 +120,7 @@ const Scene = () => {
         });
       };
 
-      document.addEventListener("mousemove", (event) => {
-        onMouseMove(event);
-      });
+      document.addEventListener("mousemove", onMouseMove);
       const landingDiv = document.getElementById("landingDiv");
       if (landingDiv) {
         landingDiv.addEventListener("touchstart", onTouchStart);
@@ -117,8 +137,8 @@ const Scene = () => {
             interpolation.y,
             THREE.MathUtils.lerp
           );
-          light.setPointLight(screenLight);
         }
+        light.setPointLight(screenLight);
         const delta = clock.getDelta();
         if (mixer) {
           mixer.update(delta);
@@ -130,17 +150,17 @@ const Scene = () => {
         clearTimeout(debounce);
         scene.clear();
         renderer.dispose();
-        window.removeEventListener("resize", () =>
-          handleResize(renderer, camera, canvasDiv, character!)
-        );
+        if (resizeHandler) {
+          window.removeEventListener("resize", resizeHandler);
+        }
         if (canvasDiv.current) {
           canvasDiv.current.removeChild(renderer.domElement);
         }
         if (landingDiv) {
-          document.removeEventListener("mousemove", onMouseMove);
           landingDiv.removeEventListener("touchstart", onTouchStart);
           landingDiv.removeEventListener("touchend", onTouchEnd);
         }
+        document.removeEventListener("mousemove", onMouseMove);
       };
     }
   }, []);

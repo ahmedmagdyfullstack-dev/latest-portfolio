@@ -35,7 +35,7 @@ export const handleTouchEnd = (
 };
 
 export const handleHeadRotation = (
-  headBone: THREE.Object3D,
+  headBone: THREE.Object3D | null,
   mouseX: number,
   mouseY: number,
   interpolationX: number,
