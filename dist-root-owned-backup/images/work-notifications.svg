@@ -1,0 +1,12 @@
+<svg width="960" height="620" viewBox="0 0 960 620" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="620" fill="#101418"/>
+  <circle cx="480" cy="310" r="90" fill="#211d2e" stroke="#c2a4ff" stroke-width="14"/>
+  <circle cx="480" cy="310" r="24" fill="#c2a4ff"/>
+  <circle cx="225" cy="172" r="52" fill="#1f2930" stroke="#7ed6c2" stroke-width="10"/>
+  <circle cx="752" cy="182" r="52" fill="#1f2930" stroke="#f1cf72" stroke-width="10"/>
+  <circle cx="220" cy="450" r="52" fill="#1f2930" stroke="#c2a4ff" stroke-width="10"/>
+  <circle cx="748" cy="452" r="52" fill="#1f2930" stroke="#7ed6c2" stroke-width="10"/>
+  <path d="M274 198l204 109M707 205L503 308M271 431l207-119M706 428L503 313" stroke="#fff" stroke-opacity=".24" stroke-width="10" stroke-linecap="round"/>
+  <path d="M438 268h86l-28 44h48l-92 80 25-55h-42l3-69z" fill="#f4efff"/>
+  <text x="104" y="540" fill="#f4efff" font-family="Geist, Arial" font-size="34" font-weight="700">Notification Engine</text>
+</svg>

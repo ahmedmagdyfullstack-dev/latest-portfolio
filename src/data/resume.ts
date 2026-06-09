@@ -116,57 +116,128 @@ export const services = [
 export const work = [
   {
     name: "Multi-Tenant Booking Engine",
+    company: "Globant",
+    role: "Senior Backend Engineer",
+    period: "Jan 2025 - May 2026",
     category: "Travel / Reservations",
     tools:
       "NestJS, GraphQL, Apollo, Redis SETNX, PostgreSQL row-level versioning, Saga orchestration, CI/CD, observability",
     image: "/images/work-booking.svg",
     outcome:
       "Scaled to 4,200+ concurrent booking sessions at sub-300ms p95 latency and reduced booking conflicts from about 340 per week to zero.",
+    experience:
+      "Built a multi-tenant NestJS booking engine from zero to production, unified fragmented integrations through GraphQL/Apollo and Saga orchestration, resolved cart reservation race conditions with Redis SETNX and PostgreSQL row-level versioning, and established secure CI/CD and observability pipelines.",
+    visuals: [
+      "/work/globant/screen-01.png",
+      "/work/globant/screen-02.png",
+      "/work/globant/screen-03.png",
+      "/work/globant/screen-04.png",
+      "/work/globant/screen-05.png",
+      "/work/globant/screen-06.png",
+    ],
   },
   {
     name: "Enterprise Consultant Platform",
+    company: "PwC",
+    role: "Senior Associate Full Stack Engineer",
+    period: "Sep 2023 - Jan 2025",
     category: "Enterprise SaaS",
     tools:
       "Node.js, PostgreSQL, Auth0, Okta, SCIM, RBAC, Salesforce sync, Terraform, GitHub Actions",
     image: "/images/work-enterprise.svg",
     outcome:
       "Delivered the backend API layer for 2,200+ consultants with optimized search/query paths and automated infrastructure workflows.",
+    experience:
+      "Delivered an enterprise backend API layer for 2,200+ consultants, implemented Auth0/Okta IAM with SCIM and RBAC, optimized PostgreSQL search/query paths, built real-time Salesforce sync, and introduced Terraform/GitHub Actions infrastructure automation.",
+    visuals: [
+      "/work/pwc/screen-01.png",
+      "/work/pwc/screen-02.png",
+      "/work/pwc/screen-03.png",
+      "/work/pwc/screen-04.png",
+      "/work/pwc/screen-05.png",
+    ],
   },
   {
     name: "Real-Time Notification Engine",
+    company: "CrossWorkers",
+    role: "Senior Backend Engineer",
+    period: "Oct 2022 - Sep 2023",
     category: "Cloud Messaging",
     tools:
       "GCP Pub/Sub, Cloud Functions, Firestore, FCM, Twilio, SendGrid, React, Tailwind, Redux, Next.js SSR",
     image: "/images/work-notifications.svg",
     outcome:
       "Reduced p95 latency, cleared a large bug backlog, and rebuilt a customer-facing portal with SSR and code splitting.",
+    experience:
+      "Reduced p95 latency, cleared a large bug backlog, built a real-time notification engine with GCP Pub/Sub, Cloud Functions, Firestore, FCM, Twilio, and SendGrid, and rebuilt a customer-facing portal with React, Tailwind, Redux, Next.js SSR, and code splitting.",
+    visuals: [
+      "/work/crossworkers/screen-01.png",
+      "/work/crossworkers/screen-02.png",
+      "/work/crossworkers/screen-03.png",
+      "/work/crossworkers/screen-04.png",
+      "/work/crossworkers/screen-05.png",
+    ],
   },
   {
     name: "Therapy Session Infrastructure",
+    company: "Wellnite",
+    role: "Senior Full Stack Engineer",
+    period: "Nov 2021 - Oct 2022",
     category: "Digital Health",
     tools:
       "WebSocket, WebRTC, sticky sessions, SQS, BullMQ, circuit breakers, MongoDB replica sets, dashboards",
     image: "/images/work-health.svg",
     outcome:
       "Supported 47,000+ daily active users with real-time sessions, heartbeat monitoring, and state-recovery reconnection.",
+    experience:
+      "Developed real-time therapy session infrastructure with WebSocket/WebRTC, sticky session routing, heartbeat monitoring, state-recovery reconnection, SQS-buffered fan-out, BullMQ queues, external integration adapters, circuit breakers, MongoDB replica sets, and observability dashboards.",
+    visuals: [
+      "/work/wellnite/screen-01.png",
+      "/work/wellnite/screen-02.png",
+      "/work/wellnite/screen-03.png",
+      "/work/wellnite/screen-04.png",
+    ],
   },
   {
     name: "ESG Data Platform",
+    company: "Kuyua",
+    role: "Senior Full Stack Engineer",
+    period: "Dec 2020 - Nov 2021",
     category: "Sustainability SaaS",
     tools:
       "NestJS, Django migration, Strangler Fig, PostgreSQL, third-party ingestion, React, Tailwind",
     image: "/images/work-esg.svg",
     outcome:
       "Modernized backend architecture, improved ESG data ingestion, and shipped dashboards for operational visibility.",
+    experience:
+      "Migrated backend architecture from Django to NestJS using the Strangler Fig pattern, optimized PostgreSQL for ESG records, improved ingestion of third-party data, and built React/Tailwind ESG dashboards.",
+    visuals: [
+      "/work/kuyua/screen-01.png",
+      "/work/kuyua/screen-02.png",
+      "/work/kuyua/screen-03.png",
+      "/work/kuyua/screen-04.png",
+      "/work/kuyua/screen-05.png",
+    ],
   },
   {
     name: "FinTech Bookkeeping SaaS",
+    company: "Binary Limited",
+    role: "Senior Full Stack Engineer",
+    period: "Jan 2019 - Dec 2020",
     category: "Financial Systems",
     tools:
       "DDD, CQRS, PostgreSQL, MySQL, RabbitMQ, Kafka, SQS, AWS, blue/green deployments, SLO alerting",
     image: "/images/work-fintech.svg",
     outcome:
       "Processed 3.2M+ monthly financial records with 99.98% reliability through immutable audit trails and reconciliation flows.",
+    experience:
+      "Designed and built a FinTech bookkeeping SaaS with double-entry accounting, DDD/CQRS, PostgreSQL/MySQL, RabbitMQ, Kafka, SQS, immutable audit trails, bank reconciliation, AWS infrastructure, blue/green deployments, and SLO alerting.",
+    visuals: [
+      "/work/binary-limited/screen-01.png",
+      "/work/binary-limited/screen-02.png",
+      "/work/binary-limited/screen-03.png",
+      "/work/binary-limited/screen-04.png",
+    ],
   },
 ];
 

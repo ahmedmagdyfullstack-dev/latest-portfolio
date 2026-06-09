@@ -1,0 +1,10 @@
+<svg width="960" height="620" viewBox="0 0 960 620" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="620" fill="#111317"/>
+  <rect x="94" y="94" width="768" height="426" rx="34" fill="#181d22" stroke="#7ed6c2" stroke-opacity=".36"/>
+  <path d="M142 354h114l42-96 76 166 86-246 66 176h108l44-82 46 82h94" stroke="#7ed6c2" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="246" cy="202" r="44" fill="#221f2e" stroke="#c2a4ff" stroke-width="12"/>
+  <circle cx="480" cy="202" r="44" fill="#221f2e" stroke="#c2a4ff" stroke-width="12"/>
+  <circle cx="714" cy="202" r="44" fill="#221f2e" stroke="#c2a4ff" stroke-width="12"/>
+  <path d="M228 202h36M246 184v36M462 202h36M480 184v36M696 202h36M714 184v36" stroke="#f4efff" stroke-width="8" stroke-linecap="round"/>
+  <text x="126" y="568" fill="#f4efff" font-family="Geist, Arial" font-size="34" font-weight="700">Real-Time Health Platform</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg width="960" height="620" viewBox="0 0 960 620" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="620" fill="#111014"/>
+  <rect x="70" y="70" width="820" height="490" rx="32" fill="#17161d" stroke="#c2a4ff" stroke-opacity=".35"/>
+  <path d="M130 195H820" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
+  <circle cx="152" cy="132" r="18" fill="#c2a4ff"/>
+  <circle cx="205" cy="132" r="18" fill="#7ed6c2"/>
+  <circle cx="258" cy="132" r="18" fill="#f1cf72"/>
+  <rect x="130" y="245" width="230" height="170" rx="20" fill="#201d2b"/>
+  <rect x="410" y="245" width="230" height="170" rx="20" fill="#201d2b"/>
+  <rect x="690" y="245" width="170" height="170" rx="20" fill="#201d2b"/>
+  <path d="M166 334h150M446 334h150M725 334h90" stroke="#c2a4ff" stroke-width="12" stroke-linecap="round"/>
+  <path d="M182 371h118M462 371h118M742 371h58" stroke="#fff" stroke-opacity=".25" stroke-width="8" stroke-linecap="round"/>
+  <path d="M175 478c118-88 212-88 282 0s173 88 309 0" stroke="#7ed6c2" stroke-width="18" stroke-linecap="round"/>
+  <text x="130" y="525" fill="#f4efff" font-family="Geist, Arial" font-size="34" font-weight="700">Booking Engine</text>
+</svg>
