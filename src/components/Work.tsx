@@ -1,5 +1,10 @@
 import "./styles/Work.css";
-import { useEffect, useRef, useState } from "react";
+import {
+  type PointerEvent as ReactPointerEvent,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import gsap from "gsap";
 import { ScrollSmoother } from "gsap/ScrollSmoother";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -26,6 +31,7 @@ type ScrollLockState = {
   bodyOverflowY: string;
   htmlOverflow: string;
   smootherPaused: boolean;
+  inertElements: HTMLElement[];
 };
 
 const Work = () => {
@@ -34,6 +40,7 @@ const Work = () => {
   const [zoom, setZoom] = useState(1);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const scrollLockState = useRef<ScrollLockState | null>(null);
+  const pointerActionHandled = useRef(false);
 
   useGSAP(() => {
     const media = gsap.matchMedia();
@@ -91,6 +98,32 @@ const Work = () => {
     setIsFullscreen(false);
   };
 
+  const runPointerAction = (
+    event: ReactPointerEvent<HTMLButtonElement>,
+    action: () => void
+  ) => {
+    if (event.pointerType === "mouse" && event.button !== 0) {
+      return;
+    }
+
+    pointerActionHandled.current = true;
+    event.preventDefault();
+    event.stopPropagation();
+    action();
+
+    window.setTimeout(() => {
+      pointerActionHandled.current = false;
+    }, 350);
+  };
+
+  const runClickAction = (action: () => void) => {
+    if (pointerActionHandled.current) {
+      return;
+    }
+
+    action();
+  };
+
   const lockPageScroll = () => {
     if (scrollLockState.current) {
       return;
@@ -101,11 +134,26 @@ const Work = () => {
       bodyOverflowY: document.body.style.overflowY,
       htmlOverflow: document.documentElement.style.overflow,
       smootherPaused: smoother?.paused() ?? false,
+      inertElements: [],
     };
 
     document.body.style.overflowY = "hidden";
     document.documentElement.style.overflow = "hidden";
+    document.body.classList.add("work-preview-open");
     smoother?.paused(true);
+
+    const inertTargets = [
+      document.querySelector(".header"),
+      document.querySelector(".icons-section"),
+      document.querySelector(".character-container"),
+    ].filter((element): element is HTMLElement => element instanceof HTMLElement);
+
+    inertTargets.forEach((element) => {
+      element.setAttribute("inert", "");
+      element.setAttribute("aria-hidden", "true");
+    });
+
+    scrollLockState.current.inertElements = inertTargets;
   };
 
   const unlockPageScroll = () => {
@@ -117,7 +165,12 @@ const Work = () => {
     document.body.style.overflow = previousState.bodyOverflow;
     document.body.style.overflowY = previousState.bodyOverflowY;
     document.documentElement.style.overflow = previousState.htmlOverflow;
+    document.body.classList.remove("work-preview-open");
     smoother?.paused(previousState.smootherPaused);
+    previousState.inertElements.forEach((element) => {
+      element.removeAttribute("inert");
+      element.removeAttribute("aria-hidden");
+    });
     scrollLockState.current = null;
 
     requestAnimationFrame(() => {
@@ -219,7 +272,10 @@ const Work = () => {
                 <button
                   className="work-detail-button"
                   type="button"
-                  onClick={() => openProject(project)}
+                  onPointerDown={(event) =>
+                    runPointerAction(event, () => openProject(project))
+                  }
+                  onClick={() => runClickAction(() => openProject(project))}
                   data-cursor="disable"
                 >
                   Explore Work
@@ -232,7 +288,12 @@ const Work = () => {
                     className="work-preview-image"
                     type="button"
                     key={image}
-                    onClick={() => openProject(project, imageIndex)}
+                    onPointerDown={(event) =>
+                      runPointerAction(event, () => openProject(project, imageIndex))
+                    }
+                    onClick={() =>
+                      runClickAction(() => openProject(project, imageIndex))
+                    }
                     data-cursor="disable"
                     aria-label={`Open ${project.company} screenshot ${imageIndex + 1}`}
                   >
@@ -255,7 +316,8 @@ const Work = () => {
           <button
             className="work-detail-backdrop-close"
             type="button"
-            onClick={closeProject}
+            onPointerDown={(event) => runPointerAction(event, closeProject)}
+            onClick={() => runClickAction(closeProject)}
             aria-label="Close work details"
             data-cursor="disable"
           ></button>
@@ -278,7 +340,8 @@ const Work = () => {
               <button
                 className="work-detail-close"
                 type="button"
-                onClick={closeProject}
+                onPointerDown={(event) => runPointerAction(event, closeProject)}
+                onClick={() => runClickAction(closeProject)}
                 aria-label="Close work details"
                 data-cursor="disable"
               >
@@ -303,7 +366,10 @@ const Work = () => {
                   <div>
                     <button
                       type="button"
-                      onClick={() => updateZoom(-0.25)}
+                      onPointerDown={(event) =>
+                        runPointerAction(event, () => updateZoom(-0.25))
+                      }
+                      onClick={() => runClickAction(() => updateZoom(-0.25))}
                       aria-label="Zoom out"
                       disabled={zoom <= 0.75}
                       data-cursor="disable"
@@ -312,7 +378,10 @@ const Work = () => {
                     </button>
                     <button
                       type="button"
-                      onClick={() => setZoom(1)}
+                      onPointerDown={(event) =>
+                        runPointerAction(event, () => setZoom(1))
+                      }
+                      onClick={() => runClickAction(() => setZoom(1))}
                       aria-label="Reset zoom"
                       disabled={zoom === 1}
                       data-cursor="disable"
@@ -321,7 +390,10 @@ const Work = () => {
                     </button>
                     <button
                       type="button"
-                      onClick={() => updateZoom(0.25)}
+                      onPointerDown={(event) =>
+                        runPointerAction(event, () => updateZoom(0.25))
+                      }
+                      onClick={() => runClickAction(() => updateZoom(0.25))}
                       aria-label="Zoom in"
                       disabled={zoom >= 2.5}
                       data-cursor="disable"
@@ -330,7 +402,14 @@ const Work = () => {
                     </button>
                     <button
                       type="button"
-                      onClick={() => setIsFullscreen((value) => !value)}
+                      onPointerDown={(event) =>
+                        runPointerAction(event, () =>
+                          setIsFullscreen((value) => !value)
+                        )
+                      }
+                      onClick={() =>
+                        runClickAction(() => setIsFullscreen((value) => !value))
+                      }
                       aria-label={
                         isFullscreen ? "Exit fullscreen view" : "Enter fullscreen view"
                       }
@@ -347,7 +426,14 @@ const Work = () => {
                   <button
                     className="work-carousel-arrow work-carousel-arrow-left"
                     type="button"
-                    onClick={() => updateImage(activeImageIndex - 1)}
+                    onPointerDown={(event) =>
+                      runPointerAction(event, () =>
+                        updateImage(activeImageIndex - 1)
+                      )
+                    }
+                    onClick={() =>
+                      runClickAction(() => updateImage(activeImageIndex - 1))
+                    }
                     aria-label="Previous screenshot"
                     data-cursor="disable"
                   >
@@ -368,7 +454,14 @@ const Work = () => {
                   <button
                     className="work-carousel-arrow work-carousel-arrow-right"
                     type="button"
-                    onClick={() => updateImage(activeImageIndex + 1)}
+                    onPointerDown={(event) =>
+                      runPointerAction(event, () =>
+                        updateImage(activeImageIndex + 1)
+                      )
+                    }
+                    onClick={() =>
+                      runClickAction(() => updateImage(activeImageIndex + 1))
+                    }
                     aria-label="Next screenshot"
                     data-cursor="disable"
                   >
@@ -389,7 +482,10 @@ const Work = () => {
                         imageIndex === activeImageIndex ? "active" : undefined
                       }
                       type="button"
-                      onClick={() => updateImage(imageIndex)}
+                      onPointerDown={(event) =>
+                        runPointerAction(event, () => updateImage(imageIndex))
+                      }
+                      onClick={() => runClickAction(() => updateImage(imageIndex))}
                       key={`${image}-thumb`}
                       data-cursor="disable"
                       aria-label={`Show screenshot ${imageIndex + 1}`}

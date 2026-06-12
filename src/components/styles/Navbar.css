@@ -12,6 +12,12 @@
   top: 0;
   z-index: 9999;
 }
+.header-actions {
+  align-items: flex-end;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
 .header ul {
   font-size: 12px;
   display: flex;
@@ -45,9 +51,42 @@
   font-size: 14px;
   letter-spacing: 0.2px;
 }
+.navbar-audio-toggle {
+  align-items: center;
+  align-self: flex-end;
+  background: rgba(14, 11, 19, 0.72);
+  border: 1px solid rgba(194, 164, 255, 0.22);
+  color: #ede7fa;
+  cursor: pointer;
+  display: inline-flex;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  gap: 8px;
+  letter-spacing: 0.08em;
+  padding: 9px 12px;
+  text-transform: uppercase;
+  transition: border-color 0.25s, background-color 0.25s, transform 0.25s;
+}
+.navbar-audio-toggle:hover {
+  background: rgba(22, 16, 32, 0.88);
+  border-color: rgba(194, 164, 255, 0.54);
+  transform: translateY(-1px);
+}
+.navbar-audio-toggle svg {
+  font-size: 16px;
+}
+.navbar-audio-toggle-active {
+  background: rgba(33, 24, 47, 0.92);
+  border-color: rgba(194, 164, 255, 0.68);
+  color: #fff;
+}
 @media only screen and (min-width: 500px) {
   .header {
     padding: 20px 0px;
+  }
+  .header-actions {
+    gap: 14px;
   }
   .header ul {
     flex-direction: row;
@@ -70,6 +109,9 @@
   .header {
     padding: 35px 0px;
   }
+  .header-actions {
+    gap: 16px;
+  }
   .header ul {
     column-gap: 80px;
     font-size: 16px;
@@ -79,5 +121,40 @@
   }
   .navbar-title {
     font-size: 18px;
+  }
+  .navbar-audio-toggle {
+    font-size: 12px;
+    padding: 10px 14px;
+  }
+}
+@media only screen and (max-width: 640px) {
+  .header {
+    align-items: flex-start;
+    left: 15px;
+    padding-top: 18px;
+    transform: none;
+    width: calc(100% - 30px);
+  }
+  .header-actions {
+    gap: 8px;
+  }
+  .header ul {
+    align-items: center;
+    background: rgba(8, 6, 11, 0.68);
+    border: 1px solid rgba(194, 164, 255, 0.16);
+    column-gap: 14px;
+    flex-direction: row;
+    font-size: 11px;
+    padding: 8px 10px;
+  }
+  .header ul li {
+    letter-spacing: 0.08em;
+  }
+  .navbar-audio-toggle span {
+    display: none;
+  }
+  .navbar-audio-toggle {
+    background: rgba(8, 6, 11, 0.68);
+    padding: 10px;
   }
 }

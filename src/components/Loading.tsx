@@ -1,37 +1,75 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import "./styles/Loading.css";
 import { useLoading } from "../context/LoadingProvider";
 
 import Marquee from "react-fast-marquee";
 
 const Loading = ({ percent }: { percent: number }) => {
-  const { setIsLoading } = useLoading();
+  const { setIsLoading, setLoading } = useLoading();
   const [loaded, setLoaded] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
   const [clicked, setClicked] = useState(false);
+  const completionStarted = useRef(false);
 
-  if (percent >= 100) {
-    setTimeout(() => {
-      setLoaded(true);
-      setTimeout(() => {
-        setIsLoaded(true);
-      }, 1000);
-    }, 600);
-  }
+  const completeLoading = useCallback(() => {
+    if (completionStarted.current) return;
+    completionStarted.current = true;
+    setLoaded(true);
+    window.setTimeout(() => {
+      setIsLoaded(true);
+    }, 1000);
+  }, []);
 
   useEffect(() => {
-    import("./utils/initialFX").then((module) => {
-      if (isLoaded) {
-        setClicked(true);
-        setTimeout(() => {
+    if (percent < 100) return;
+
+    const loadedTimer = window.setTimeout(() => {
+      completeLoading();
+    }, 600);
+
+    return () => {
+      window.clearTimeout(loadedTimer);
+    };
+  }, [completeLoading, percent]);
+
+  useEffect(() => {
+    const fallbackTimer = window.setTimeout(() => {
+      setLoading(100);
+      completeLoading();
+    }, 18000);
+
+    return () => {
+      window.clearTimeout(fallbackTimer);
+    };
+  }, [completeLoading, setLoading]);
+
+  useEffect(() => {
+    if (!isLoaded) return;
+
+    setClicked(true);
+    const exitTimer = window.setTimeout(() => {
+      import("./utils/initialFX")
+        .then((module) => {
           if (module.initialFX) {
-            module.initialFX();
+            try {
+              module.initialFX();
+            } catch (error) {
+              console.warn("Initial page animation failed:", error);
+            }
           }
+        })
+        .catch((error) => {
+          console.warn("Initial page animation failed to load:", error);
+        })
+        .finally(() => {
           setIsLoading(false);
-        }, 900);
-      }
-    });
-  }, [isLoaded]);
+        });
+    }, 900);
+
+    return () => {
+      window.clearTimeout(exitTimer);
+    };
+  }, [isLoaded, setIsLoading]);
 
   function handleMouseMove(e: React.MouseEvent<HTMLElement>) {
     const { currentTarget: target } = e;
@@ -114,6 +152,7 @@ export const setProgress = (setLoading: (value: number) => void) => {
 
   function clear() {
     clearInterval(interval);
+    percent = 100;
     setLoading(100);
   }
 

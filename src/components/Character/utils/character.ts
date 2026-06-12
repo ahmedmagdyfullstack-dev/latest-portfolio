@@ -26,22 +26,34 @@ const setCharacter = (
         loader.load(
           blobUrl,
           async (gltf) => {
-            character = gltf.scene;
-            await renderer.compileAsync(character, camera, scene);
-            character.traverse((child: any) => {
-              if (child.isMesh) {
-                const mesh = child as THREE.Mesh;
-                child.castShadow = true;
-                child.receiveShadow = true;
-                mesh.frustumCulled = true;
-              }
-            });
-            resolve(gltf);
-            setCharTimeline(character, camera);
-            setAllTimeline();
-            character!.getObjectByName("footR")!.position.y = 3.36;
-            character!.getObjectByName("footL")!.position.y = 3.36;
-            dracoLoader.dispose();
+            try {
+              character = gltf.scene;
+              await renderer.compileAsync(character, camera, scene);
+              character.traverse((child: any) => {
+                if (child.isMesh) {
+                  const mesh = child as THREE.Mesh;
+                  child.castShadow = true;
+                  child.receiveShadow = true;
+                  mesh.frustumCulled = true;
+                }
+              });
+
+              setCharTimeline(character, camera);
+              setAllTimeline();
+
+              const footR = character.getObjectByName("footR");
+              const footL = character.getObjectByName("footL");
+              if (footR) footR.position.y = 3.36;
+              if (footL) footL.position.y = 3.36;
+
+              resolve(gltf);
+            } catch (error) {
+              console.warn("Character setup skipped part of the model setup:", error);
+              resolve(gltf);
+            } finally {
+              URL.revokeObjectURL(blobUrl);
+              dracoLoader.dispose();
+            }
           },
           undefined,
           (error) => {
